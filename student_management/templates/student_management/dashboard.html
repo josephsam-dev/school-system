@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ school.name }} Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f5f7fb;
+            margin:0;
+        }
+
+        .navbar{
+            background:#1f2937;
+            color:white;
+            padding:15px 30px;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        .dashboard{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .card h3{
+            margin:0;
+            color:#555;
+        }
+
+        .card h1{
+            margin-top:10px;
+            font-size:35px;
+            color:#111;
+        }
+
+        .students{ border-left:6px solid #3b82f6; }
+        .classes{ border-left:6px solid #10b981; }
+        .subjects{ border-left:6px solid #f59e0b; }
+        .results{ border-left:6px solid #ef4444; }
+        .attendance{ border-left:6px solid #8b5cf6; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    {{ school.name }} — Jon Edu Hub
+</div>
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="card students">
+<h3>Total Students</h3>
+<h1>{{ total_students }}</h1>
+</div>
+
+<div class="card classes">
+<h3>Total Classes</h3>
+<h1>{{ total_classes }}</h1>
+</div>
+
+<div class="card subjects">
+<h3>Total Subjects</h3>
+<h1>{{ total_subjects }}</h1>
+</div>
+
+<div class="card results">
+<h3>Total Results</h3>
+<h1>{{ total_results }}</h1>
+</div>
+
+<div class="card attendance">
+<h3>Attendance Records</h3>
+<h1>{{ total_attendance }}</h1>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<h2>My Class Results</h2>
+
+<table border="1" cellpadding="10">
+
+    <!-- ✅ TABLE HEADER (NO LOOP HERE) -->
+    <tr>
+        <th>Student</th>
+        <th>Subject</th>
+        <th>CA</th>
+        <th>Exam</th>
+        <th>Total</th>
+        <th>Term</th>
+        <th>Session</th>
+        <th>Action</th>
+    </tr>
+
+    <!-- ✅ LOOP ONLY FOR DATA -->
+    {% for result in results %}
+    <tr>
+        <td>{{ result.student.name }}</td>
+        <td>{{ result.subject.name }}</td>
+        <td>{{ result.ca_score }}</td>
+        <td>{{ result.exam_score }}</td>
+        <td>{{ result.total_score }}</td>
+        <td>{{ result.term }}</td>
+        <td>{{ result.session }}</td>
+        <td>
+            <a href="/edit-result/{{ result.id }}/">Edit</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>

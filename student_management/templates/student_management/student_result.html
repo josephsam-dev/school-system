@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Result</title>
+</head>
+
+<body>
+
+<h2>{{ school.name }}</h2>
+
+<p><strong>Student:</strong> {{ student.name }}</p>
+<p><strong>Admission Number:</strong> {{ student.admission_number }}</p>
+<p><strong>Class:</strong> {{ class_name }}</p>
+
+<h3>Result Sheet</h3>
+
+<table border="1">
+
+<tr>
+<th>Subject</th>
+<th>CA</th>
+<th>Exam</th>
+<th>Total</th>
+<th>Grade</th>
+</tr>
+
+{% for result in results %}
+
+<tr>
+<td>{{ result.subject.name }}</td>
+<td>{{ result.ca_score }}</td>
+<td>{{ result.exam_score }}</td>
+<td>{{ result.total_score }}</td>
+<td>{{ result.grade }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<h3>Total Score: {{ total_score }}</h3>
+<h3>Average Score: {{ average_score }}</h3>
+<br>
+
+<h3>Teacher Comment</h3>
+<p>{{ teacher_comment }}</p>
+
+<h3>Principal Comment</h3>
+<p>{{ principal_comment }}</p>
+<a href="/add-comment/{{ student.id }}/">Add Comment</a>
+
+</body>
+</html>

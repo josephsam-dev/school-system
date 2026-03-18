@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Jon Edu Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #1e2a38;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: #2f80ed;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: white;
+            color: #2f80ed;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1e2a38;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Jon Edu Hub</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/check-result/">Check Result</a>
+        <a href="/teacher-login/">Teacher Login</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Smart School Result System</h1>
+    <p>Manage, upload and check student results easily</p>
+
+    <a href="/check-result/" class="btn">Check Result</a>
+    <a href="/teacher-login/" class="btn">Teacher Login</a>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+    <h2>Our Features</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📊 Results</h3>
+            <p>Upload and manage student results</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🏫 Teachers</h3>
+            <p>Teachers manage their own classes</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🎓 Students</h3>
+            <p>Students check results easily</p>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Secure</h3>
+            <p>Safe and protected data system</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 Jon Edu Hub | All Rights Reserved</p>
+</div>
+
+</body>
+</html>

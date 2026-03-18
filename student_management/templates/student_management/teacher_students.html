@@ -1,0 +1,22 @@
+<h1>Students</h1>
+
+<p>School: {{ teacher.school.name }}</p>
+
+<table border="1" cellpadding="10">
+<tr>
+<th>Name</th>
+<th>Admission Number</th>
+<th>Class</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+<td>{{ student.name }}</td>
+<td>{{ student.admission_number }}</td>
+<td>{{ student.student_class }}</td>
+</tr>
+
+{% endfor %}
+
+</table>

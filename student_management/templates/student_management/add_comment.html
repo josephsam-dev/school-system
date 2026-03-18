@@ -1,0 +1,18 @@
+<h2>Add Comment for {{ student.name }}</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Teacher Comment</label>
+<textarea name="teacher_comment"></textarea>
+
+<br><br>
+
+<label>Principal Comment</label>
+<textarea name="principal_comment"></textarea>
+
+<br><br>
+
+<button type="submit">Save Comment</button>
+
+</form>

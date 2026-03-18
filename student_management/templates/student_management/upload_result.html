@@ -1,0 +1,94 @@
+{% if success %}
+    <div style="color: green; margin-bottom: 10px;">
+        {{ success }}
+    </div>
+{% endif %}
+
+
+{% if error %}
+    <div style="color: red; margin-bottom: 10px;">
+        {{ error }}
+    </div>
+{% endif %}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Student Result</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+form{
+background:white;
+padding:30px;
+width:400px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2563eb;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Upload Student Result</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Student</label>
+<select name="student">
+
+{% for student in students %}
+<option value="{{ student.id }}">{{ student.name }}</option>
+{% endfor %}
+
+</select>
+
+<label>Subject</label>
+<select name="subject">
+
+{% for subject in subjects %}
+<option value="{{ subject.id }}">{{ subject.name }}</option>
+{% endfor %}
+
+</select>
+
+<label>CA Score</label>
+<input type="number" name="ca_score" required>
+
+<label>Exam Score</label>
+<input type="number" name="exam_score" required>
+<label>Term</label>
+<input type="text" name="term">
+
+<label>Session</label>
+<input type="text" name="session">
+
+<button type="submit">Save Result</button>
+
+</form>
+
+</body>
+</html>
