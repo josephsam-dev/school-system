@@ -1,170 +1,81 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>Check Student Result</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Result</title>
 
 <style>
-
 body{
-    font-family: Arial, sans-serif;
-    background:#f4f6f9;
-    padding:40px;
+    font-family: Arial;
+    background:linear-gradient(135deg,#6366f1,#4f46e5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
-/* Main card */
-.container{
+.box{
     background:white;
     padding:30px;
-    width:750px;
-    margin:auto;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    border-radius:10px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
 }
 
-/* Form */
+h2{
+    margin-bottom:10px;
+}
+
 input{
-    padding:10px;
-    width:250px;
-    margin-top:5px;
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
 }
 
 button{
-    background:#2563eb;
+    width:100%;
+    padding:12px;
+    background:#6366f1;
     color:white;
     border:none;
-    padding:10px 20px;
+    border-radius:6px;
     cursor:pointer;
 }
 
 button:hover{
-    background:#1d4ed8;
+    background:#4f46e5;
 }
-
-/* School title */
-.school-title{
-    font-size:24px;
-    font-weight:bold;
-    margin-top:20px;
-}
-
-/* Student info */
-.student-info{
-    margin-top:10px;
-    margin-bottom:20px;
-}
-
-/* Table styling */
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:20px;
-}
-
-th{
-    background:#2563eb;
-    color:white;
-    padding:10px;
-}
-
-td{
-    border:1px solid #ddd;
-    padding:10px;
-    text-align:center;
-}
-
-/* Summary section */
-.summary{
-    margin-top:20px;
-    font-weight:bold;
-}
-
 </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<div class="box">
+    <h2>📄 Check Result</h2>
+    <p>Enter Student ID</p>
 
-{% if school %}
-<h2 class="school-title">{{ school.name }}</h2>
-
-{% if school.logo %}
-<img src="{{ school.logo.url }}" width="120">
-{% endif %}
-{% endif %}
-
-<h2>Check Student Result</h2>
-
-<form method="POST">
-
-{% csrf_token %}
-
-<label>Admission Number:</label><br>
-<input type="text" name="admission_number" required>
-
-<br><br>
-
-<label>Date of Birth:</label><br>
-<input type="date" name="date_of_birth" required>
-
-<br><br>
-
-<button type="submit">Check Result</button>
-
-</form>
-
-{% if student %}
-
-<h3 class="school-title">{{ student.school.name }}</h3>
-
-<div class="student-info">
-
-<p><strong>Student:</strong> {{ student.name }}</p>
-<p><strong>Class:</strong> {{ student.student_class }}</p>
-
+    <form id="form">
+        <input type="number" id="student_id" placeholder="Enter ID" required>
+        <button type="submit">Check Result</button>
+    </form>
 </div>
 
-<table>
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
 
-<tr>
-<th>Subject</th>
-<th>CA</th>
-<th>Exam</th>
-<th>Total</th>
-<th>Grade</th>
-</tr>
+    let id = document.getElementById("student_id").value;
 
-{% for result in results %}
-
-<tr>
-<td>{{ result.subject.name }}</td>
-<td>{{ result.ca_score }}</td>
-<td>{{ result.exam_score }}</td>
-<td>{{ result.total_score }}</td>
-<td>{{ result.grade }}</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-<div class="summary">
-
-<p>Total Score: {{ total }}</p>
-<p>Average Score: {{ average|floatformat:2 }}</p>
-
-</div>
-
-<br>
-
-<a href="/download-result/{{ student.id }}/">
-<button>Download Result PDF</button>
-</a>
-
-{% endif %}
-
-</div>
+    if(id){
+        window.location.href = "/student-result/" + id + "/";
+    }
+});
+</script>
 
 </body>
 </html>

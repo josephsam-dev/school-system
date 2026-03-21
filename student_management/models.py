@@ -2,11 +2,20 @@ from django.db import models
 
 
 class School(models.Model):
+    name = models.CharField(max_length=255)
+    email = models.EmailField(unique=True)
+    phone = models.CharField(max_length=20)
+    password = models.CharField(max_length=255)
 
-    name = models.CharField(max_length=200)
-    slug = models.SlugField(null=True, blank=True)
-    address = models.TextField()
-    logo = models.ImageField(upload_to="school_logos/", blank=True)
+    status = models.CharField(
+        max_length=20,
+        choices=[
+            ('pending', 'Pending'),
+            ('approved', 'Approved'),
+            ('rejected', 'Rejected')
+        ],
+        default='pending'
+    )
 
     def __str__(self):
         return self.name
@@ -14,20 +23,27 @@ class School(models.Model):
 
 class Class(models.Model):
     name = models.CharField(max_length=50)
+    teacher = models.ForeignKey(
+        'Teacher',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='classes'
+    )
 
     def __str__(self):
         return self.name
 
 
 class Student(models.Model):
-    school = models.ForeignKey("student_management.School", on_delete=models.CASCADE)
+    school = models.ForeignKey(School, on_delete=models.CASCADE)  # ✅ ADD THIS
     name = models.CharField(max_length=100)
-    admission_number = models.CharField(max_length=50, unique=True)
-    
+    admission_number = models.CharField(max_length=50)
+    student_class = models.ForeignKey(Class, on_delete=models.CASCADE)
     date_of_birth = models.DateField()
 
-    def __str__(self):
-        return self.name
+    class Meta:
+        unique_together = ['school', 'admission_number']
 
 class Attendance(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
@@ -92,12 +108,8 @@ class Teacher(models.Model):
     email = models.EmailField(unique=True)
     password = models.CharField(max_length=100)
 
-    assigned_class = models.ForeignKey(
-        'Class',
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True
-    )
+    # 🔥 ADD THIS LINE (VERY IMPORTANT)
+    
 
     ROLE_CHOICES = (
         ('admin', 'Admin'),
@@ -106,5 +118,8 @@ class Teacher(models.Model):
 
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='teacher')
 
-    
+    can_take_attendance = models.BooleanField(default=False)
+    can_upload_results = models.BooleanField(default=False)
 
+    def __str__(self):
+        return self.name

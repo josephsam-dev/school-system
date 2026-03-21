@@ -1,0 +1,40 @@
+<h2>Attendance History</h2>
+<p>View and filter student attendance records</p>
+
+<h3>Filter Attendance Records</h3>
+
+<form method="GET">
+    <select name="class">
+        <option value="">Select Class</option>
+        {% for c in classes %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="date" name="date">
+    <button type="submit">Apply Filter</button>
+</form>
+
+<h3>Attendance Records</h3>
+
+{% if attendance %}
+<table border="1">
+    <tr>
+        <th>Student Name</th>
+        <th>Class</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for a in attendance %}
+    <tr>
+        <td>{{ a.student.name }}</td>
+        <td>{{ a.student.student_class|default:"NO CLASS" }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No attendance records found.</p>
+{% endif %}

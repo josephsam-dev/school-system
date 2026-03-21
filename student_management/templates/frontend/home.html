@@ -1,140 +1,206 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Jon Edu Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JON EDU HUB</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-        /* NAVBAR */
-        .navbar {
-            background: #1e2a38;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-        }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+body{
+    font-family:'Inter',sans-serif;
+    background:#f8fafc;
+    color:#0f172a;
+}
 
-        /* HERO */
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: #2f80ed;
-            color: white;
-        }
+/* NAVBAR */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:white;
+}
+.logo{
+    font-weight:700;
+    font-size:20px;
+    color:#6366f1;
+}
+.nav a{
+    margin-left:15px;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:14px;
+}
+.login{border:1px solid #6366f1;color:#6366f1}
+.register{background:#6366f1;color:white}
 
-        .hero h1 {
-            font-size: 40px;
-        }
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#6366f1,#4f46e5);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+.hero p{
+    opacity:0.9;
+    margin-bottom:20px;
+}
+.hero .btn{
+    padding:12px 20px;
+    border-radius:6px;
+    margin:8px;
+    display:inline-block;
+    text-decoration:none;
+}
+.btn-primary{background:white;color:#6366f1}
+.btn-outline{border:1px solid white;color:white}
 
-        .hero p {
-            font-size: 18px;
-            margin: 20px 0;
-        }
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:40px 20px;
+    background:#eef2ff;
+}
+.stat{
+    text-align:center;
+}
+.stat h2{color:#6366f1}
 
-        .btn {
-            padding: 12px 25px;
-            background: white;
-            color: #2f80ed;
-            text-decoration: none;
-            border-radius: 5px;
-            margin: 10px;
-            display: inline-block;
-        }
+/* FEATURES */
+.features{
+    padding:60px 20px;
+    text-align:center;
+}
+.features h2{
+    margin-bottom:30px;
+}
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.feature{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+.feature h3{margin-bottom:10px}
 
-        /* FEATURES */
-        .features {
-            padding: 50px;
-            text-align: center;
-        }
+/* CTA */
+.cta{
+    background:linear-gradient(135deg,#6366f1,#4f46e5);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+.cta a{
+    background:white;
+    color:#6366f1;
+    padding:12px 20px;
+    border-radius:6px;
+    text-decoration:none;
+}
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    font-size:14px;
+    color:#64748b;
+}
 
-        .card {
-            background: white;
-            padding: 20px;
-            width: 200px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        /* FOOTER */
-        .footer {
-            background: #1e2a38;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-    </style>
+/* MOBILE */
+@media(max-width:768px){
+    .nav{padding:15px}
+    .hero h1{font-size:28px}
+    .stats{flex-direction:column}
+}
+</style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<div class="navbar">
-    <h2>Jon Edu Hub</h2>
+<!-- NAV -->
+<div class="nav">
+    <div class="logo">JON EDU HUB</div>
     <div>
-        <a href="/">Home</a>
-        <a href="/check-result/">Check Result</a>
-        <a href="/teacher-login/">Teacher Login</a>
+        <a href="{% url 'teacher_login' %}" class="login">Teacher</a>
+        <a href="{% url 'school_login' %}" class="login">School</a>
+        <a href="{% url 'register_school' %}" class="register">Register</a>
     </div>
 </div>
 
 <!-- HERO -->
 <div class="hero">
-    <h1>Smart School Result System</h1>
-    <p>Manage, upload and check student results easily</p>
+    <h1>Manage Your School Easily 🎓</h1>
+    <p>Students • Results • Attendance — All in one platform</p>
 
-    <a href="/check-result/" class="btn">Check Result</a>
-    <a href="/teacher-login/" class="btn">Teacher Login</a>
+    <a href="{% url 'register_school' %}" class="btn btn-primary">Get Started</a>
+    <a href="{% url 'school_login' %}" class="btn btn-outline">Login</a>
+    <a href="{% url 'check_result' %}" class="btn btn-outline">📄 Check Result</a>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat">
+        <h2>100+</h2>
+        <p>Schools</p>
+    </div>
+    <div class="stat">
+        <h2>10K+</h2>
+        <p>Students</p>
+    </div>
+    <div class="stat">
+        <h2>99%</h2>
+        <p>Satisfaction</p>
+    </div>
 </div>
 
 <!-- FEATURES -->
 <div class="features">
-    <h2>Our Features</h2>
+    <h2>Everything You Need</h2>
 
-    <div class="cards">
-        <div class="card">
-            <h3>📊 Results</h3>
-            <p>Upload and manage student results</p>
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>📊 Results Management</h3>
+            <p>Upload and manage student results easily</p>
         </div>
 
-        <div class="card">
-            <h3>👨‍🏫 Teachers</h3>
-            <p>Teachers manage their own classes</p>
+        <div class="feature">
+            <h3>🎓 Student Records</h3>
+            <p>Keep all student data organized</p>
         </div>
 
-        <div class="card">
-            <h3>👨‍🎓 Students</h3>
-            <p>Students check results easily</p>
-        </div>
-
-        <div class="card">
-            <h3>🔐 Secure</h3>
-            <p>Safe and protected data system</p>
+        <div class="feature">
+            <h3>📅 Attendance</h3>
+            <p>Track attendance in real time</p>
         </div>
     </div>
 </div>
 
+<!-- CTA -->
+<div class="cta">
+    <h2>Start Managing Your School Today</h2>
+    <br>
+    <a href="{% url 'register_school' %}">Register Now</a>
+</div>
+
 <!-- FOOTER -->
 <div class="footer">
-    <p>© 2026 Jon Edu Hub | All Rights Reserved</p>
+    © 2026 JON EDU HUB — All rights reserved
 </div>
 
 </body>

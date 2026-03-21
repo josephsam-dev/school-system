@@ -1,0 +1,32 @@
+<h2>Assign Class to Teacher</h2>
+
+<!-- 🔥 SUCCESS MESSAGE -->
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green; font-weight: bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Teacher:</label><br>
+    <select name="teacher" required>
+        <option value="">Select Teacher</option>
+        {% for teacher in teachers %}
+            <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Class:</label><br>
+    <select name="class" required>
+        <option value="">Select Class</option>
+        {% for c in classes %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Assign</button>
+</form>

@@ -1,55 +1,173 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
 <title>Student Result</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f1f5f9;
+    padding:30px;
+}
+
+/* CARD */
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h2{
+    color:#4f46e5;
+}
+
+/* INFO */
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+/* BUTTONS */
+.actions{
+    margin:15px 0;
+}
+
+.btn{
+    padding:10px 15px;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    margin-right:10px;
+}
+
+.btn-download{
+    background:#2563eb;
+}
+
+.btn-comment{
+    background:#16a34a;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:#4f46e5;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+/* SUMMARY */
+.summary{
+    margin-top:20px;
+    font-weight:bold;
+}
+
+/* COMMENTS */
+.comments{
+    margin-top:25px;
+}
+
+.comments h4{
+    margin-bottom:5px;
+}
+</style>
+
 </head>
 
 <body>
 
-<h2>{{ school.name }}</h2>
+<div class="container">
 
-<p><strong>Student:</strong> {{ student.name }}</p>
-<p><strong>Admission Number:</strong> {{ student.admission_number }}</p>
-<p><strong>Class:</strong> {{ class_name }}</p>
+    <!-- HEADER -->
+    <div class="header">
+        <h2>{{ school.name }}</h2>
+        <p>Student Result Sheet</p>
+    </div>
 
-<h3>Result Sheet</h3>
+    <!-- STUDENT INFO -->
+    <div class="info">
+        <div>
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Admission No:</strong> {{ student.admission_number }}</p>
+        </div>
 
-<table border="1">
+        <div>
+            <p><strong>Class:</strong> {{ class_name }}</p>
+        </div>
+    </div>
 
-<tr>
-<th>Subject</th>
-<th>CA</th>
-<th>Exam</th>
-<th>Total</th>
-<th>Grade</th>
-</tr>
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+        <a href="{% url 'download_result' student.id %}" class="btn btn-download">
+            📄 Download PDF
+        </a>
 
-{% for result in results %}
+        <a href="{% url 'add_comment' student.id %}" class="btn btn-comment">
+            ✏️ Add Comment
+        </a>
+    </div>
 
-<tr>
-<td>{{ result.subject.name }}</td>
-<td>{{ result.ca_score }}</td>
-<td>{{ result.exam_score }}</td>
-<td>{{ result.total_score }}</td>
-<td>{{ result.grade }}</td>
-</tr>
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>CA</th>
+            <th>Exam</th>
+            <th>Total</th>
+            <th>Grade</th>
+        </tr>
 
-{% endfor %}
+        {% for result in results %}
+        <tr>
+            <td>{{ result.subject.name }}</td>
+            <td>{{ result.ca_score }}</td>
+            <td>{{ result.exam_score }}</td>
+            <td>{{ result.total_score }}</td>
+            <td>{{ result.grade }}</td>
+        </tr>
+        {% endfor %}
+    </table>
 
-</table>
+    <!-- SUMMARY -->
+    <div class="summary">
+        <p>Total Score: {{ total_score }}</p>
+        <p>Average Score: {{ average_score }}</p>
+    </div>
 
-<br>
+    <!-- COMMENTS -->
+    <div class="comments">
+        <h4>Teacher Comment</h4>
+        <p>{{ teacher_comment|default:"No comment yet" }}</p>
 
-<h3>Total Score: {{ total_score }}</h3>
-<h3>Average Score: {{ average_score }}</h3>
-<br>
+        <h4>Principal Comment</h4>
+        <p>{{ principal_comment|default:"No comment yet" }}</p>
+    </div>
 
-<h3>Teacher Comment</h3>
-<p>{{ teacher_comment }}</p>
-
-<h3>Principal Comment</h3>
-<p>{{ principal_comment }}</p>
-<a href="/add-comment/{{ student.id }}/">Add Comment</a>
+</div>
 
 </body>
 </html>

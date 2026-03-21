@@ -1,5 +1,13 @@
 <h2>Add Student</h2>
 
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green; font-weight: bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
 <form method="POST">
     {% csrf_token %}
 
@@ -7,7 +15,8 @@
 
     <input type="text" name="admission_number" placeholder="Admission Number" required><br><br>
 
-    <select name="class" required>
+    <label>Class:</label><br>
+    <select name="student_class" required>
         <option value="">Select Class</option>
         {% for c in classes %}
             <option value="{{ c.id }}">{{ c.name }}</option>

@@ -1,0 +1,21 @@
+<h2>Edit Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" value="{{ student.name }}"><br><br>
+
+    <input type="text" name="admission_number" value="{{ student.admission_number }}"><br><br>
+
+    <select name="class">
+        {% for c in classes %}
+        <option value="{{ c.id }}" {% if student.student_class.id == c.id %}selected{% endif %}>
+            {{ c.name }}
+        </option>
+        {% endfor %}
+    </select><br><br>
+
+    <input type="date" name="dob" value="{{ student.date_of_birth }}"><br><br>
+
+    <button type="submit">Update</button>
+</form>

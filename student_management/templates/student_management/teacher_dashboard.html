@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Dashboard</title>
+
 <style>
 body{
     margin:0;
@@ -55,7 +60,7 @@ body{
     margin-top:10px;
 }
 
-/* Upload button */
+/* Buttons */
 .upload-btn{
     display:inline-block;
     margin-top:30px;
@@ -65,31 +70,47 @@ body{
     text-decoration:none;
     border-radius:5px;
 }
+
+.attendance-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
 </style>
 
+</head>
+<body>
 
-
+<!-- Sidebar -->
 <div class="sidebar">
     <h2>Jon Edu Hub</h2>
 
     <a href="/teacher-dashboard/">Dashboard</a>
+    <h3>Teacher Dashboard</h3>
     <a href="#">Students</a>
     <a href="/upload-result/">Upload Results</a>
     <a href="/teacher-results/">View Results</a>
     <a href="/teacher-logout/">Logout</a>
 </div>
 
-
-
 <!-- Main Content -->
 <div class="main">
 
 <h1>Teacher Dashboard</h1>
 
+<!-- 🔥 MESSAGE (IMPORTANT) -->
+{% if message %}
+    <p style="color:red; font-weight:bold;">
+        {{ message }}
+    </p>
+{% endif %}
+
 <p>Welcome {{ teacher.name }}</p>
 <p>School: {{ teacher.school.name }}</p>
-
-
 
 <!-- Statistics Cards -->
 <div class="dashboard">
@@ -101,31 +122,31 @@ body{
 
 <div class="card">
 <h3>Classes</h3>
-<h2>{{ classes }}</h2>
+<h2>{{ class_count }}</h2>
 </div>
 
 <div class="card">
 <h3>Subjects</h3>
-<h2>{{ subjects }}</h2>
+<h2>{{ subject_count }}</h2>
 </div>
 
 <div class="card">
 <h3>Results</h3>
-<h2>{{ results }}</h2>
+<h2>0</h2>
 </div>
 
 </div>
 
-
-
-<!-- Upload Button -->
+<!-- Buttons -->
 <a class="upload-btn" href="/upload-result/">Upload Student Results</a>
 
+<br>
 
+<a class="attendance-btn" href="{% url 'take_attendance' %}">
+    Take Attendance
+</a>
 
 <br><br>
-
-
 
 <!-- Result Analytics -->
 <h2>Result Analytics</h2>
@@ -156,9 +177,18 @@ No Data
 
 <div class="card">
 <h3>Pass Rate</h3>
-<h2>{{ pass_rate|floatformat:2 }}%</h2>
+<h2>
+{% if pass_rate %}
+{{ pass_rate|floatformat:2 }}%
+{% else %}
+0%
+{% endif %}
+</h2>
 </div>
 
 </div>
 
 </div>
+
+</body>
+</html>

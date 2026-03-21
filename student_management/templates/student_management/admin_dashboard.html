@@ -1,4 +1,115 @@
-<h3>Actions</h3>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
 
-<a href="/add-student/">➕ Add Student</a><br><br>
-<a href="/add-teacher/">👩‍🏫 Add Teacher</a>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #1f2937;
+            color: white;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #555;
+        }
+
+        .card h1 {
+            margin-top: 10px;
+            font-size: 30px;
+        }
+
+        .actions a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .actions a:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    {{ school.name }} — Admin Dashboard
+</div>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <h3>Students</h3>
+            <h1>{{ total_students }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Teachers</h3>
+            <h1>{{ total_teachers }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Classes</h3>
+            <h1>{{ total_classes }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Subjects</h3>
+            <h1>{{ total_subjects }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Results</h3>
+            <h1>{{ total_results }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Today</h3>
+            <h1>{{ attendance_today }}</h1>
+        </div>
+    </div>
+
+    <div class="actions">
+    <a href="/add-student/">➕ Add Student</a>
+    <a href="/add-teacher/">👨‍🏫 Add Teacher</a>
+    <a href="/admin-students/">📋 View Students</a>
+</div>
+
+</div>
+
+</body>
+</html>
