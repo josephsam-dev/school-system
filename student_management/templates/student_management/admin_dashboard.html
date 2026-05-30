@@ -4,110 +4,221 @@
     <title>Admin Dashboard</title>
 
     <style>
-        body {
-            font-family: Arial;
-            background: #f4f6f9;
-            margin: 0;
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
         }
 
-        .navbar {
-            background: #1f2937;
-            color: white;
-            padding: 15px 30px;
-            font-size: 22px;
-            font-weight: bold;
+        /* NAVBAR */
+
+        .navbar{
+            background:#1f2937;
+            color:white;
+            padding:18px 30px;
+            font-size:24px;
+            font-weight:bold;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
         }
 
-        .container {
-            padding: 30px;
+        /* CONTAINER */
+
+        .container{
+            padding:30px;
         }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+        /* CARDS GRID */
+
+        .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+        /* CARD LINK */
+
+        .card-link{
+            text-decoration:none;
+            color:inherit;
         }
 
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        /* CARD */
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            text-align:center;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+
+            transition:0.3s ease;
+            cursor:pointer;
         }
 
-        .card h3 {
-            margin: 0;
-            color: #555;
+        .card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 12px 25px rgba(0,0,0,0.15);
         }
 
-        .card h1 {
-            margin-top: 10px;
-            font-size: 30px;
+        .card h3{
+            margin:0;
+            color:#555;
+            font-size:18px;
         }
 
-        .actions a {
-            display: inline-block;
-            margin: 10px;
-            padding: 10px 20px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
+        .card h1{
+            margin-top:15px;
+            font-size:38px;
+            color:#2563eb;
         }
 
-        .actions a:hover {
-            background: #1e40af;
+        /* ACTION BUTTONS */
+
+        .actions{
+            margin-top:20px;
         }
+
+        .actions a{
+            display:inline-block;
+            margin:10px;
+            padding:12px 22px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            transition:0.3s ease;
+            font-weight:bold;
+        }
+
+        .actions a:hover{
+            background:#1e40af;
+            transform:translateY(-2px);
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+    .navbar{
+        font-size:20px;
+        padding:15px;
+        text-align:center;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .card h1{
+        font-size:36px;
+    }
+
+    .actions a{
+        display:block;
+        width:100%;
+        margin:10px 0;
+        text-align:center;
+    }
+
+}
+
     </style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+
 <div class="navbar">
     {{ school.name }} — Admin Dashboard
 </div>
 
+<!-- MAIN CONTENT -->
+
 <div class="container">
 
+    <!-- DASHBOARD CARDS -->
+
     <div class="cards">
-        <div class="card">
-            <h3>Students</h3>
-            <h1>{{ total_students }}</h1>
-        </div>
 
-        <div class="card">
-            <h3>Teachers</h3>
-            <h1>{{ total_teachers }}</h1>
-        </div>
+        <!-- STUDENTS -->
 
-        <div class="card">
-            <h3>Classes</h3>
-            <h1>{{ total_classes }}</h1>
-        </div>
+        <a href="/admin-students/" class="card-link">
+            <div class="card">
+                <h3>🎓 Students</h3>
+                <h1>{{ total_students }}</h1>
+            </div>
+        </a>
 
-        <div class="card">
-            <h3>Subjects</h3>
-            <h1>{{ total_subjects }}</h1>
-        </div>
+        <!-- TEACHERS -->
 
-        <div class="card">
-            <h3>Results</h3>
-            <h1>{{ total_results }}</h1>
-        </div>
+        <a href="/teachers/" class="card-link">
+            <div class="card">
+                <h3>👨‍🏫 Teachers</h3>
+                <h1>{{ total_teachers }}</h1>
+            </div>
+        </a>
 
-        <div class="card">
-            <h3>Attendance Today</h3>
-            <h1>{{ attendance_today }}</h1>
-        </div>
+        <!-- CLASSES -->
+
+        <a href="/classes/" class="card-link">
+            <div class="card">
+                <h3>🏫 Classes</h3>
+                <h1>{{ total_classes }}</h1>
+            </div>
+        </a>
+
+        <!-- SUBJECTS -->
+
+        <a href="/subjects/" class="card-link">
+            <div class="card">
+                <h3>📚 Subjects</h3>
+                <h1>{{ total_subjects }}</h1>
+            </div>
+        </a>
+
+        <!-- RESULTS -->
+
+        <a href="/teacher-results/" class="card-link">
+            <div class="card">
+                <h3>📝 Results</h3>
+                <h1>{{ total_results }}</h1>
+            </div>
+        </a>
+
+        <!-- ATTENDANCE -->
+
+        <a href="/attendance/" class="card-link">
+            <div class="card">
+                <h3>📅 Attendance Today</h3>
+                <h1>{{ attendance_today }}</h1>
+            </div>
+        </a>
+
     </div>
 
+    <!-- QUICK ACTIONS -->
+
     <div class="actions">
-    <a href="/add-student/">➕ Add Student</a>
-    <a href="/add-teacher/">👨‍🏫 Add Teacher</a>
-    <a href="/admin-students/">📋 View Students</a>
-</div>
+
+        <a href="/add-student/">
+            ➕ Add Student
+        </a>
+
+        <a href="/add-teacher/">
+            👨‍🏫 Add Teacher
+        </a>
+
+        <a href="/admin-students/">
+            📋 View Students
+        </a>
+
+    </div>
 
 </div>
 

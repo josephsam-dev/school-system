@@ -1,27 +1,490 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>School Login</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>School Login</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+    background:
+    linear-gradient(135deg,#0f172a 0%, #1e293b 40%, #312e81 100%);
+}
+
+/* GLOW EFFECT */
+
+.blur{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.2;
+}
+
+.blur1{
+    width:300px;
+    height:300px;
+    background:#60a5fa;
+    top:-100px;
+    left:-100px;
+}
+
+.blur2{
+    width:250px;
+    height:250px;
+    background:#8b5cf6;
+    bottom:-100px;
+    right:-100px;
+}
+
+/* LOGIN CARD */
+
+.login-container{
+
+    width:100%;
+    max-width:450px;
+
+    padding:45px 35px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.35);
+
+    position:relative;
+
+    z-index:10;
+}
+
+/* ICON */
+
+.top-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:1px solid rgba(255,255,255,0.10);
+}
+
+.top-icon i{
+    color:white;
+    font-size:36px;
+}
+
+/* TITLE */
+
+h2{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:38px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+}
+
+.line{
+
+    width:120px;
+    height:4px;
+
+    background:white;
+
+    margin:15px auto;
+
+    border-radius:30px;
+
+    position:relative;
+}
+
+.line::after{
+
+    content:"";
+
+    width:12px;
+    height:12px;
+
+    background:white;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#d1d5db;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    margin-bottom:28px;
+}
+
+/* BACK BUTTON */
+
+.home-link{
+
+    display:flex;
+    justify-content:center;
+
+    text-decoration:none;
+
+    margin-bottom:28px;
+}
+
+.home-link span{
+
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.10);
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.home-link span:hover{
+
+    background:white;
+
+    color:#312e81;
+}
+
+/* ERROR */
+
+.error{
+
+    background:rgba(255,0,0,0.15);
+
+    color:white;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    margin-bottom:18px;
+}
+
+/* FORM */
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    color:white;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+
+.input-box{
+
+    display:flex;
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.10);
+
+    border-radius:18px;
+
+    overflow-x:hidden;
+}
+
+.input-box i{
+
+    width:60px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+}
+
+.input-box input{
+
+    flex:1;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    padding:18px 18px 18px 0;
+
+    color:white;
+
+    font-size:15px;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.input-box input::placeholder{
+    color:#d1d5db;
+}
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#312e81;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    background:#f3f4f6;
+}
+
+button i{
+    margin-right:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .login-container{
+        width:100%;
+        max-width:100%;
+        padding:30px 18px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    button{
+        padding:20px;
+        font-size:16px;
+    }
+
+    .input-box input{
+        padding:20px 18px 20px 0;
+    }
+
+    .top-icon{
+        width:80px;
+        height:80px;
+    }
+
+    .top-icon i{
+        font-size:30px;
+    }
+
+}
+</style>
+
 </head>
+
 <body>
 
-    <h2>School Login</h2>
+<!-- BACKGROUND -->
+
+<div class="blur blur1"></div>
+<div class="blur blur2"></div>
+
+<!-- LOGIN CARD -->
+
+<div class="login-container">
+
+    <!-- ICON -->
+
+    <div class="top-icon">
+        <i class="fa-solid fa-school"></i>
+    </div>
+
+    <!-- TITLE -->
+
+    <h2>Jon Edu Hub</h2>
+
+<p class="subtitle">
+School Login Portal
+</p>
+
+    <div class="line"></div>
+
+    <p class="subtitle">
+        Login to manage students, results and school activities.
+    </p>
+
+    <!-- BACK HOME -->
+
+    <a href="{% url 'home' %}" class="home-link">
+
+        <span>
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back To Home
+
+        </span>
+
+    </a>
+
+    <!-- ERROR -->
 
     {% if error %}
-        <p style="color:red;">{{ error }}</p>
+        <div class="error">
+            {{ error }}
+        </div>
     {% endif %}
 
+    <!-- FORM -->
+
     <form method="POST">
+
         {% csrf_token %}
 
-        <label>Email:</label><br>
-        <input type="email" name="email"><br><br>
+        <!-- EMAIL -->
 
-        <label>Password:</label><br>
-        <input type="password" name="password"><br><br>
+        <div class="input-group">
 
-        <button type="submit">Login</button>
+            <label>Email Address</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter Email Address"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- PASSWORD -->
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Login Now
+
+        </button>
+
     </form>
+
+</div>
 
 </body>
 </html>

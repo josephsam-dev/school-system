@@ -1,15 +1,190 @@
-<h2>Edit Result</h2>
+<!DOCTYPE html>
+
+<html>
+<head>
+
+```
+<title>Edit Result</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body{
+        font-family:Arial,sans-serif;
+        background:#f4f6fb;
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        max-width:600px;
+        margin:40px auto;
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        color:#6d28d9;
+        margin-bottom:20px;
+        text-align:center;
+    }
+
+    .info{
+        background:#f8fafc;
+        padding:12px;
+        border-radius:8px;
+        margin-bottom:20px;
+    }
+
+    .info p{
+        margin:8px 0;
+    }
+
+    label{
+        display:block;
+        margin-bottom:6px;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin-bottom:15px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        box-sizing:border-box;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:6px;
+        background:#6d28d9;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#5b21b6;
+    }
+
+    .back-btn{
+        display:inline-block;
+        margin-bottom:20px;
+        padding:10px 15px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:6px;
+        font-weight:bold;
+    }
+
+    .back-btn:hover{
+        background:#1d4ed8;
+    }
+
+    @media(max-width:768px){
+
+        .container{
+            padding:20px;
+            margin:20px auto;
+        }
+
+        h2{
+            font-size:24px;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="javascript:history.back()" class="back-btn">
+    ⬅ Back
+</a>
+
+<h2>📝 Edit Result</h2>
+
+<div class="info">
+
+    <p>
+        <strong>Student:</strong>
+        {{ result.student.name }}
+    </p>
+
+    <p>
+        <strong>Subject:</strong>
+        {{ result.subject.name }}
+    </p>
+
+</div>
 
 <form method="POST">
+
     {% csrf_token %}
 
-    <p>Student: {{ result.student.name }}</p>
-    <p>Subject: {{ result.subject.name }}</p>
+    <label>CA Score</label>
 
-    <input type="text" name="ca_score" value="{{ result.ca_score }}">
-    <input type="text" name="exam_score" value="{{ result.exam_score }}">
-    <input type="text" name="term" value="{{ result.term }}">
-    <input type="text" name="session" value="{{ result.session }}">
+    <input
+    type="number"
+    name="ca_score"
+    value="{{ result.ca_score }}"
+    required
+    >
 
-    <button type="submit">Update</button>
+    <label>Exam Score</label>
+
+    <input
+    type="number"
+    name="exam_score"
+    value="{{ result.exam_score }}"
+    required
+    >
+
+    <label>Term</label>
+
+    <input
+    type="text"
+    name="term"
+    value="{{ result.term }}"
+    required
+    >
+
+    <label>Session</label>
+
+    <input
+    type="text"
+    name="session"
+    value="{{ result.session }}"
+    required
+    >
+
+    <button type="submit">
+        Update Result
+    </button>
+
 </form>
+```
+
+</div>
+
+</body>
+</html>

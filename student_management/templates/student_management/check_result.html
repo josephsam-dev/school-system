@@ -4,77 +4,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Check Result</title>
 
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
 <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 body{
-    font-family: Arial;
-    background:linear-gradient(135deg,#6366f1,#4f46e5);
-    height:100vh;
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
     display:flex;
     justify-content:center;
     align-items:center;
+
+  overflow-x:hidden;
+
+    position:relative;
+
+    padding:20px;
+
+    background:
+    linear-gradient(135deg,#0f172a 0%, #1e1b4b 45%, #312e81 100%);
 }
+
+/* BACKGROUND GLOW */
+
+.blur{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.15;
+}
+
+.blur1{
+    width:280px;
+    height:280px;
+    background:#60a5fa;
+    top:-100px;
+    left:-100px;
+}
+
+.blur2{
+    width:240px;
+    height:240px;
+    background:#8b5cf6;
+    bottom:-80px;
+    right:-80px;
+}
+
+.blur3{
+    width:140px;
+    height:140px;
+    background:#ffffff;
+    top:120px;
+    right:200px;
+}
+
+/* MAIN BOX */
 
 .box{
-    background:white;
-    padding:30px;
-    border-radius:10px;
-    width:320px;
+
+    width:100%;
+    max-width:430px;
+
+    padding:45px 35px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.30);
+
     text-align:center;
-    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+    position:relative;
+
+    z-index:10;
+
+    animation:showBox 0.6s ease;
 }
 
+@keyframes showBox{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TOP ICON */
+
+.top-icon{
+
+    width:95px;
+    height:95px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.top-icon i{
+    color:white;
+    font-size:40px;
+}
+
+/* TITLE */
+
 h2{
+
+    color:white;
+
+    font-size:38px;
+
+    font-weight:800;
+
     margin-bottom:10px;
 }
 
-input{
-    width:100%;
-    padding:12px;
-    margin:15px 0;
-    border:1px solid #ccc;
-    border-radius:6px;
+.line{
+
+    width:120px;
+    height:4px;
+
+    background:white;
+
+    margin:15px auto;
+
+    border-radius:30px;
+
+    position:relative;
 }
 
-button{
-    width:100%;
-    padding:12px;
-    background:#6366f1;
+.line::after{
+
+    content:"";
+
+    width:12px;
+    height:12px;
+
+    background:white;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+
+.subtitle{
+
+    color:#dddddd;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    margin-bottom:28px;
+}
+
+/* BACK BUTTON */
+
+.back-home{
+    margin-bottom:28px;
+}
+
+.back-home a{
+
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none;
+
     color:white;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.back-home a:hover{
+
+    background:white;
+
+    color:#312e81;
+
+    transform:translateY(-2px);
+}
+
+/* INPUT */
+
+.input-box{
+
+    display:flex;
+    align-items:center;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.10);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    margin-bottom:22px;
+
+    transition:0.3s;
+}
+
+.input-box:focus-within{
+
+    border-color:white;
+
+    box-shadow:0 0 0 4px rgba(255,255,255,0.08);
+}
+
+.input-box i{
+
+    width:60px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+}
+
+.input-box input{
+
+    flex:1;
+
     border:none;
-    border-radius:6px;
+    outline:none;
+
+    background:transparent;
+
+    padding:18px 18px 18px 0;
+
+    color:white;
+
+    font-size:15px;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.input-box input::placeholder{
+    color:#d1d5db;
+}
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#312e81;
+
+    font-size:17px;
+
+    font-weight:700;
+
     cursor:pointer;
+
+    transition:0.3s;
 }
 
 button:hover{
-    background:#4f46e5;
+
+    transform:translateY(-2px);
+
+    background:#f3f4f6;
 }
+
+button i{
+    margin-right:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .box{
+
+    width:100%;
+
+    max-width:100%;
+
+    padding:30px 20px;
+
+    border-radius:24px;
+}
+    h2{
+        font-size:30px;
+    }
+
+    .subtitle{
+        font-size:13px;
+    }
+
+    .top-icon{
+
+        width:80px;
+        height:80px;
+    }
+
+    .top-icon i{
+        font-size:32px;
+    }
+
+    .input-box input{
+
+        font-size:14px;
+
+        padding:16px 16px 16px 0;
+    }
+
+    button{
+
+        padding:16px;
+
+        font-size:15px;
+    }
+
+    .back-home a{
+
+        width:100%;
+
+        justify-content:center;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- BACKGROUND -->
+
+<div class="blur blur1"></div>
+<div class="blur blur2"></div>
+<div class="blur blur3"></div>
+
+<!-- RESULT BOX -->
+
 <div class="box">
-    <h2>📄 Check Result</h2>
-    <p>Enter Student ID</p>
+
+    <!-- ICON -->
+
+    <div class="top-icon">
+        <i class="fa-solid fa-file-lines"></i>
+    </div>
+
+    <!-- TITLE -->
+
+    <h2>Check Result</h2>
+
+    <div class="line"></div>
+
+    <p class="subtitle">
+        Enter your admission number to view your academic result instantly.
+    </p>
+
+    <!-- BACK HOME -->
+
+    <div class="back-home">
+
+        <a href="{% url 'home' %}">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back To Portal
+
+        </a>
+
+    </div>
+
+    <!-- FORM -->
 
     <form id="form">
-        <input type="number" id="student_id" placeholder="Enter ID" required>
-        <button type="submit">Check Result</button>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-id-card"></i>
+
+            <input type="text"
+                   id="student_id"
+                   placeholder="Enter Admission Number"
+                   required>
+
+        </div>
+
+        <button type="submit">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Check Result
+
+        </button>
+
     </form>
+
 </div>
 
 <script>
+
 document.getElementById("form").addEventListener("submit", function(e){
+
     e.preventDefault();
 
-    let id = document.getElementById("student_id").value;
+    let id = document.getElementById("student_id").value.trim();
 
     if(id){
+
         window.location.href = "/student-result/" + id + "/";
+
     }
+
 });
+
 </script>
 
 </body>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+```
+<title>Edit Subject</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body{
+        font-family:Arial,sans-serif;
+        background:#f4f6fb;
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        max-width:600px;
+        margin:40px auto;
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        text-align:center;
+        color:#6d28d9;
+        margin-bottom:25px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:6px;
+        font-weight:bold;
+    }
+
+    input,
+    select{
+        width:100%;
+        padding:12px;
+        margin-bottom:15px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        box-sizing:border-box;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:6px;
+        background:#6d28d9;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#5b21b6;
+    }
+
+    .back-btn{
+        display:inline-block;
+        margin-bottom:20px;
+        padding:10px 15px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:6px;
+        font-weight:bold;
+    }
+
+    .back-btn:hover{
+        background:#1d4ed8;
+    }
+
+    @media(max-width:768px){
+
+        .container{
+            padding:20px;
+            margin:20px auto;
+        }
+
+        h2{
+            font-size:24px;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="javascript:history.back()" class="back-btn">
+    ⬅ Back
+</a>
+
+<h2>📚 Edit Subject</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Subject Name</label>
+
+    <input
+    type="text"
+    name="name"
+    value="{{ subject.name }}"
+    required
+    >
+
+    <label>Level</label>
+
+    <select name="level">
+
+        <option value="Primary"
+            {% if subject.level == "Primary" %}selected{% endif %}
+        >
+            Primary
+        </option>
+
+        <option value="JSS"
+            {% if subject.level == "JSS" %}selected{% endif %}
+        >
+            JSS
+        </option>
+
+        <option value="SS"
+            {% if subject.level == "SS" %}selected{% endif %}
+        >
+            SS
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Update Subject
+    </button>
+
+</form>
+```
+
+</div>
+
+</body>
+</html>

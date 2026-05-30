@@ -1,22 +1,174 @@
-<h1>Students</h1>
+<!DOCTYPE html>
 
-<p>School: {{ teacher.school.name }}</p>
+<html>
+<head>
 
-<table border="1" cellpadding="10">
-<tr>
-<th>Name</th>
-<th>Admission Number</th>
-<th>Class</th>
-</tr>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% for student in students %}
+<title>My Students</title>
 
-<tr>
-<td>{{ student.name }}</td>
-<td>{{ student.admission_number }}</td>
-<td>{{ student.student_class }}</td>
-</tr>
+<style>
 
-{% endfor %}
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
 
-</table>
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h1{
+    color:#6d28d9;
+    margin-bottom:10px;
+}
+
+.school-name{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d28d9;
+    color:white;
+    padding:12px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    table{
+        min-width:600px;
+    }
+
+    h1{
+        font-size:24px;
+        text-align:center;
+    }
+
+    .back-btn{
+        display:block;
+        text-align:center;
+    }
+
+    .school-name{
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="{% url 'teacher_dashboard' %}" class="back-btn">
+    ⬅ Back To Dashboard
+</a>
+
+<div class="card">
+
+    <h1>👨‍🎓 My Students</h1>
+
+    <p class="school-name">
+        School: {{ teacher.school.name }}
+    </p>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Name</th>
+                <th>Admission Number</th>
+                <th>Class</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>{{ student.name }}</td>
+
+                <td>{{ student.admission_number }}</td>
+
+                <td>{{ student.student_class }}</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No students found
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

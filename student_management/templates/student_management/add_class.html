@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Add Class</title>
+
+<style>
+
+body{
+    font-family:Poppins,Arial,sans-serif;
+    background:#f4f6fb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+.card{
+    background:white;
+    width:100%;
+    max-width:450px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+h2{
+    color:#6d28d9;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#6d28d9;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+@media(max-width:600px){
+
+    .card{
+        margin:15px;
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Add Class</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+        type="text"
+        name="name"
+        placeholder="Enter Class Name"
+        required
+        >
+
+        <button type="submit">
+
+            Save Class
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

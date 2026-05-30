@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+```
+<title>{{ class.name }} Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body{
+        font-family:Arial,sans-serif;
+        background:#f4f6fb;
+        padding:30px;
+        margin:0;
+    }
+
+    .card{
+        background:white;
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        margin-bottom:20px;
+    }
+
+    .header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .back-btn{
+        background:#6d28d9;
+        color:white;
+        padding:10px 15px;
+        border-radius:6px;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    .back-btn:hover{
+        background:#5b21b6;
+    }
+
+    .badge{
+        background:#6d28d9;
+        color:white;
+        padding:6px 12px;
+        border-radius:6px;
+        display:inline-block;
+    }
+
+    .table-container{
+        overflow-x:auto;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,
+    td{
+        padding:12px;
+        border-bottom:1px solid #eee;
+        text-align:left;
+    }
+
+    th{
+        background:#6d28d9;
+        color:white;
+    }
+
+    tr:nth-child(even){
+        background:#f9fafb;
+    }
+
+    @media(max-width:768px){
+
+        body{
+            padding:15px;
+        }
+
+        .header{
+            flex-direction:column;
+            gap:15px;
+            text-align:center;
+        }
+
+        h2{
+            font-size:24px;
+        }
+
+        table{
+            min-width:500px;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+            width:100%;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="card header">
+
+```
+<h2>{{ class.name }} Dashboard</h2>
+
+<a
+href="{% url 'view_classes' %}"
+class="back-btn"
+>
+    ⬅ Back To Classes
+</a>
+```
+
+</div>
+
+<div class="card">
+
+```
+<h3>👨‍🏫 Teacher</h3>
+
+{% if class.teacher %}
+
+    <span class="badge">
+
+        {{ class.teacher.name }}
+
+    </span>
+
+{% else %}
+
+    <p>No teacher assigned</p>
+
+{% endif %}
+```
+
+</div>
+
+<div class="card">
+
+```
+<h3>
+    👨‍🎓 Students ({{ students|length }})
+</h3>
+
+<div class="table-container">
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Admission Number</th>
+        </tr>
+
+        {% for s in students %}
+
+        <tr>
+
+            <td>{{ s.name }}</td>
+
+            <td>{{ s.admission_number }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="2">
+
+                No students found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

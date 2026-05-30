@@ -1,47 +1,131 @@
 <!DOCTYPE html>
+
 <html>
 <head>
-    <title>Success</title>
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            padding-top: 100px;
-            background: #f5f7fb;
-        }
 
-        .card {
-            background: white;
-            display: inline-block;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        h1 {
-            color: green;
-        }
+<title>Registration Successful</title>
 
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            text-decoration: none;
-            background: #2f80ed;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-        }
-    </style>
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    max-width:500px;
+    width:100%;
+    padding:40px 30px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.icon{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+h1{
+    color:#16a34a;
+    margin-bottom:15px;
+}
+
+.message{
+    color:#475569;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.status-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:25px;
+    border-left:5px solid #16a34a;
+}
+
+.status-box strong{
+    color:#16a34a;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 24px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+@media(max-width:768px){
+
+    .card{
+        padding:30px 20px;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .btn{
+        display:block;
+        width:100%;
+        box-sizing:border-box;
+    }
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <div class="card">
-        <h1>🎉 Registration Successful!</h1>
-        <p>Your school has been submitted.</p>
-        <p>Wait for admin approval.</p>
+<div class="card">
 
-        <a href="/">Go Home</a>
-    </div>
+```
+<div class="icon">
+    🎉
+</div>
+
+<h1>Registration Successful!</h1>
+
+<p class="message">
+    Your school registration has been submitted successfully.
+</p>
+
+<div class="status-box">
+
+    <strong>Status:</strong> Pending Approval
+
+    <br><br>
+
+    Please wait while the administrator reviews and approves your school account.
+
+</div>
+
+<a href="/" class="btn">
+    🏠 Go Home
+</a>
+```
+
+</div>
 
 </body>
 </html>

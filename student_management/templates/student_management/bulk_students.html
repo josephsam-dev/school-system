@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+```
+<title>Bulk Upload Students</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body{
+        font-family:Arial,sans-serif;
+        background:#f5f7fb;
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        width:100%;
+        max-width:500px;
+        margin:50px auto;
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .back-btn{
+        display:inline-block;
+        margin-bottom:20px;
+        padding:10px 15px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:6px;
+        font-weight:bold;
+    }
+
+    .back-btn:hover{
+        background:#1d4ed8;
+    }
+
+    h2{
+        margin-bottom:10px;
+        color:#4f46e5;
+    }
+
+    .note{
+        color:#666;
+        margin-bottom:20px;
+        font-size:14px;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin-bottom:20px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        box-sizing:border-box;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        background:#4f46e5;
+        color:white;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:bold;
+    }
+
+    button:hover{
+        background:#4338ca;
+    }
+
+    @media(max-width:768px){
+
+        .container{
+            margin:20px auto;
+            padding:20px;
+        }
+
+        h2{
+            font-size:24px;
+            text-align:center;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+        }
+
+        button{
+            padding:16px;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a
+href="{% url 'school_dashboard' %}"
+class="back-btn"
+>
+    ⬅ Back To Dashboard
+</a>
+
+<h2>📤 Bulk Upload Students</h2>
+
+<p class="note">
+    Upload your Excel file (.xlsx) containing student records.
+</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <input
+    type="file"
+    name="excel_file"
+    accept=".xlsx,.xls"
+    required
+    >
+
+    <button type="submit">
+        Upload Students
+    </button>
+
+</form>
+```
+
+</div>
+
+</body>
+</html>

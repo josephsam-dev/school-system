@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Teacher Attendance Records</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    background:#f3f4f6;
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#6d28d9;
+    margin:0;
+}
+
+.back-btn{
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d28d9;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
+img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #e5e7eb;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.present{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.absent{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.late{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    table{
+        min-width:900px;
+    }
+
+    .back-btn{
+        width:100%;
+        text-align:center;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>👨‍🏫 Teacher Attendance Records</h1>
+
+        <a href="{% url 'school_dashboard' %}" class="back-btn">
+            ⬅ Back To Dashboard
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+                    <th>Teacher</th>
+                    <th>School</th>
+                    <th>Date</th>
+                    <th>Clock In</th>
+                    <th>Status</th>
+                    <th>Selfie</th>
+                </tr>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>{{ record.teacher.name }}</td>
+
+                    <td>{{ record.school.name }}</td>
+
+                    <td>{{ record.date }}</td>
+
+                    <td>{{ record.clock_in }}</td>
+
+                    <td>
+
+                        {% if record.status == "Present" %}
+                            <span class="status present">
+                                ✔ Present
+                            </span>
+
+                        {% elif record.status == "Late" %}
+                            <span class="status late">
+                                ⏰ Late
+                            </span>
+
+                        {% else %}
+                            <span class="status absent">
+                                ❌ Absent
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if record.selfie %}
+
+                            <img src="{{ record.selfie.url }}">
+
+                        {% else %}
+
+                            No Image
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -20,7 +20,16 @@ class SchoolAdmin(admin.ModelAdmin):
 
 
 # KEEP THESE
-admin.site.register(Class)
+class ClassAdmin(admin.ModelAdmin):
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "teacher":
+
+            # 🔥 Show all teachers initially (better UX)
+            kwargs["queryset"] = Teacher.objects.all()
+
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+admin.site.register(Class, ClassAdmin)
 admin.site.register(Student)
 admin.site.register(Attendance)
 admin.site.register(Subject)

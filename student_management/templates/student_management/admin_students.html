@@ -26,10 +26,10 @@
             text-align: left;
         }
 
-        th {
-            background: #1f2937;
-            color: white;
-        }
+       th {
+    background: #6d28d9;
+    color: white;
+}
 
         tr:nth-child(even) {
             background: #f9fafb;
@@ -59,16 +59,42 @@
             background: #10b981;
             padding: 10px 15px;
         }
+        .table-container{
+    overflow-x:auto;
+}
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    h2{
+        text-align:center;
+        font-size:24px;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+    .top-bar a{
+        display:block;
+        text-align:center;
+    }
+
+}
     </style>
 </head>
 
 <body>
 
 <div class="top-bar">
-    <a href="/admin-dashboard/">⬅ Back to Dashboard</a>
+    <a href="{% url 'school_dashboard' %}">⬅ Back to Dashboard</a>
 </div>
 
 <h2>All Students</h2>
+
+<div class="table-container">
 
 <table>
     <tr>
@@ -90,6 +116,7 @@
     </tr>
     {% endfor %}
 </table>
+</div>
 
 </body>
 </html>

@@ -15,6 +15,9 @@ body{
     box-shadow:0 3px 6px rgba(0,0,0,0.1);
     margin-top:20px;
 }
+.table-container{
+    overflow-x:auto;
+}
 
 table{
     width:100%;
@@ -28,14 +31,19 @@ th, td{
 }
 
 th{
-    background:#2c7be5;
+    background:#6d28d9;
     color:white;
 }
 
-.success{
-    color:green;
-    font-weight:bold;
+.badge{
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:12px;
 }
+
+.present{ background:#d1fae5; color:#065f46; }
+.absent{ background:#fee2e2; color:#991b1b; }
+.late{ background:#fef3c7; color:#92400e; }
 
 .btn{
     padding:10px 20px;
@@ -58,40 +66,36 @@ th{
 
 <div class="container">
 
-    {% if messages %}
-        {% for message in messages %}
-            <p class="success">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-
-    <h2>Take Attendance</h2>
-
-    <!-- Date Selector -->
-    <form method="GET">
-        <label>Select Date:</label>
-        <input type="date" name="date">
-        <button class="btn btn-primary">Load</button>
-    </form>
+    <h2>Take Attendance - {{ teacher_class.name }}</h2>
 
     <div class="card">
         <form method="POST">
             {% csrf_token %}
 
-            <table>
+            <div class="table-container">
+
+<table>
                 <tr>
                     <th>Student</th>
                     <th>Status</th>
                 </tr>
 
-                {% for student in students %}
+                {% for s in students_with_status %}
                 <tr>
-                    <td>{{ student.name }}</td>
+                    <td>{{ s.obj.name }}</td>
 
                     <td>
-                        {% if student.id in taken_attendance_ids %}
-                            <span class="success">✅ Already Marked</span>
+                        {% if s.status == "Present" %}
+                            <span class="badge present">✔ Present</span>
+
+                        {% elif s.status == "Absent" %}
+                            <span class="badge absent">❌ Absent</span>
+
+                        {% elif s.status == "Late" %}
+                            <span class="badge late">⏰ Late</span>
+
                         {% else %}
-                            <select name="status_{{ student.id }}">
+                            <select name="status_{{ s.obj.id }}">
                                 <option value="Present">Present</option>
                                 <option value="Absent">Absent</option>
                                 <option value="Late">Late</option>
@@ -100,7 +104,10 @@ th{
                     </td>
                 </tr>
                 {% endfor %}
+
             </table>
+
+            </div>
 
             <br>
             <button class="btn btn-success" type="submit">

@@ -1,29 +1,425 @@
-<h2>Add Student</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
 
-{% if messages %}
-    {% for message in messages %}
-        <p style="color: green; font-weight: bold;">
-            {{ message }}
-        </p>
-    {% endfor %}
-{% endif %}
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<form method="POST">
-    {% csrf_token %}
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-    <input type="text" name="name" placeholder="Student Name" required><br><br>
+    <style>
 
-    <input type="text" name="admission_number" placeholder="Admission Number" required><br><br>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
 
-    <label>Class:</label><br>
-    <select name="student_class" required>
-        <option value="">Select Class</option>
-        {% for c in classes %}
-            <option value="{{ c.id }}">{{ c.name }}</option>
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f6fb;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:20px;
+        }
+
+        .container{
+            width:650px;
+            background:#fff;
+            border-radius:22px;
+            padding:45px;
+            box-shadow:0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        /* TOP ICON */
+
+        .top-icon{
+            width:90px;
+            height:90px;
+            background:#f4efff;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:0 auto 20px;
+            box-shadow:0 5px 15px rgba(123,97,255,0.2);
+        }
+
+        .top-icon i{
+            font-size:38px;
+            color:#6d4aff;
+        }
+
+        h2{
+            text-align:center;
+            font-size:40px;
+            color:#111827;
+            margin-bottom:10px;
+            font-weight:700;
+        }
+
+        .line{
+            width:240px;
+            height:3px;
+            background:#8b5cf6;
+            margin:15px auto 10px;
+            border-radius:10px;
+            position:relative;
+        }
+
+        .line::after{
+            content:"•••";
+            position:absolute;
+            left:50%;
+            top:-15px;
+            transform:translateX(-50%);
+            color:#8b5cf6;
+            font-size:20px;
+            letter-spacing:4px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#7b809a;
+            font-size:14px;
+            margin-bottom:20px;
+        }
+
+        /* BACK BUTTON */
+
+        .back-home{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .back-home a{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            text-decoration:none;
+            color:#7c4dff;
+            font-weight:600;
+            font-size:14px;
+            padding:10px 18px;
+            border:2px solid #e9ddff;
+            border-radius:12px;
+            transition:0.3s;
+            background:#faf7ff;
+        }
+
+        .back-home a:hover{
+            background:#7c4dff;
+            color:#fff;
+            transform:translateY(-2px);
+        }
+
+        .success{
+            color:green;
+            margin-bottom:15px;
+            text-align:center;
+            font-weight:500;
+        }
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-size:15px;
+            color:#1f2937;
+            font-weight:600;
+        }
+
+        .input-box{
+            display:flex;
+            align-items:center;
+            border:2px solid #ebe9ff;
+            border-radius:14px;
+            overflow:hidden;
+            background:#fff;
+            transition:0.3s;
+        }
+
+        .input-box:focus-within{
+            border-color:#8b5cf6;
+            box-shadow:0 0 0 4px rgba(139,92,246,0.12);
+        }
+
+        .input-box i{
+            width:60px;
+            text-align:center;
+            color:#7c4dff;
+            font-size:18px;
+            border-right:1px solid #eee;
+        }
+
+        .input-box input,
+        .input-box select{
+            flex:1;
+            border:none;
+            outline:none;
+            padding:16px;
+            font-size:15px;
+            font-family:'Poppins',sans-serif;
+            background:transparent;
+        }
+
+        .class-row{
+            display:flex;
+            gap:14px;
+            align-items:center;
+        }
+
+        .add-btn{
+            background:#fff;
+            border:2px solid #8b5cf6;
+            color:#7c4dff;
+            padding:15px 22px;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:600;
+            font-size:14px;
+            transition:0.3s;
+            white-space:nowrap;
+        }
+
+        .add-btn:hover{
+            background:#8b5cf6;
+            color:#fff;
+        }
+
+        .submit-btn{
+            width:100%;
+            padding:18px;
+            border:none;
+            border-radius:14px;
+            margin-top:10px;
+            background:linear-gradient(to right,#6d28d9,#7c3aed,#6d28d9);
+            color:#fff;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 8px 18px rgba(109,40,217,0.25);
+        }
+
+        .submit-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .submit-btn i{
+            margin-right:8px;
+        }
+
+       @media(max-width:700px){
+
+    .container{
+        width:100%;
+        padding:25px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    .class-row{
+        flex-direction:column;
+    }
+
+    .add-btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .submit-btn{
+        padding:20px;
+    }
+
+    #admission_number{
+        font-size:14px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP ICON -->
+
+    <div class="top-icon">
+        <i class="fa-solid fa-user-plus"></i>
+    </div>
+
+    <!-- TITLE -->
+
+    <h2>Add Student</h2>
+
+    <div class="line"></div>
+
+    <p class="subtitle">
+        Fill in the student details below to register a new student.
+    </p>
+
+    <!-- BACK TO HOME -->
+
+    <a href="{% url 'school_dashboard' %}">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back To Dashboard
+</a>
+</div>
+
+    <!-- SUCCESS MESSAGE -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
         {% endfor %}
-    </select><br><br>
+    {% endif %}
 
-    <input type="date" name="dob" required><br><br>
+    <!-- FORM -->
 
-    <button type="submit">Add Student</button>
-</form>
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="hidden" id="school_prefix" value="{{ prefix }}">
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input type="text"
+                       name="name"
+                       placeholder="Enter Student Name"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- ADMISSION NUMBER -->
+
+        <div class="form-group">
+
+            <label>Admission Number</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-id-card"></i>
+
+                <input type="text"
+                       id="admission_number"
+                       placeholder="Auto Generated"
+                       readonly>
+
+            </div>
+
+        </div>
+
+        <!-- CLASS -->
+
+        <div class="form-group">
+
+            <label>Class</label>
+
+            <div class="class-row">
+
+                <div class="input-box" style="flex:1;">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <select name="student_class" required>
+
+                        <option value="">Select Class</option>
+
+                        {% for c in classes %}
+                            <option value="{{ c.id }}">
+                                {{ c.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <a href="{% url 'add_class' %}" class="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Class
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DATE OF BIRTH -->
+
+        <div class="form-group">
+
+            <label>Date of Birth</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <input type="date"
+                       name="dob"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit" class="submit-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Add Student
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- AUTO ADMISSION NUMBER -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const input = document.getElementById("admission_number");
+    const prefixInput = document.getElementById("school_prefix");
+
+    if (input && prefixInput) {
+
+        const prefix = prefixInput.value;
+
+        input.value = prefix + "001";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

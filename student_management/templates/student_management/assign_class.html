@@ -1,32 +1,172 @@
-<h2>Assign Class to Teacher</h2>
+<!DOCTYPE html>
 
-<!-- 🔥 SUCCESS MESSAGE -->
+<html>
+<head>
+
+<title>Assign Class To Teacher</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+    margin:0;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#6d28d9;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#6d28d9;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5b21b6;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a
+href="{% url 'school_dashboard' %}"
+class="back-btn"
+
+>
+
+⬅ Back To Dashboard </a>
+
+<h2>Assign Class To Teacher</h2>
+
 {% if messages %}
-    {% for message in messages %}
-        <p style="color: green; font-weight: bold;">
-            {{ message }}
-        </p>
-    {% endfor %}
+{% for message in messages %} <p class="success">
+{{ message }} </p>
+{% endfor %}
 {% endif %}
 
 <form method="POST">
-    {% csrf_token %}
 
-    <label>Teacher:</label><br>
-    <select name="teacher" required>
-        <option value="">Select Teacher</option>
-        {% for teacher in teachers %}
-            <option value="{{ teacher.id }}">{{ teacher.name }}</option>
-        {% endfor %}
-    </select><br><br>
+{% csrf_token %}
 
-    <label>Class:</label><br>
-    <select name="class" required>
-        <option value="">Select Class</option>
-        {% for c in classes %}
-            <option value="{{ c.id }}">{{ c.name }}</option>
-        {% endfor %}
-    </select><br><br>
+<label>Teacher</label>
 
-    <button type="submit">Assign</button>
+<select name="teacher" required>
+
+```
+<option value="">
+    Select Teacher
+</option>
+
+{% for teacher in teachers %}
+    <option value="{{ teacher.id }}">
+        {{ teacher.name }}
+    </option>
+{% endfor %}
+```
+
+</select>
+
+<label>Class</label>
+
+<select name="class" required>
+
+```
+<option value="">
+    Select Class
+</option>
+
+{% for c in classes %}
+    <option value="{{ c.id }}">
+        {{ c.name }}
+    </option>
+{% endfor %}
+```
+
+</select>
+
+<button type="submit">
+
+Assign Class
+
+</button>
+
 </form>
+
+</div>
+
+</body>
+</html>

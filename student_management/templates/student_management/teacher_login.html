@@ -1,14 +1,554 @@
-<h2>Teacher Login</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login</title>
 
-{% if error %}
-<p style="color:red;">{{ error }}</p>
-{% endif %}
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<form method="POST">
-    {% csrf_token %}
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-    <input type="email" name="email" placeholder="Email"><br><br>
-    <input type="password" name="password" placeholder="Password"><br><br>
+    <style>
 
-    <button type="submit">Login</button>
-</form>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow-x:hidden;
+            position:relative;
+            padding:20px;
+
+            background:
+            linear-gradient(135deg,#4361ee 0%, #5f27cd 50%, #7b2cbf 100%);
+        }
+
+        /* BACKGROUND GLOW */
+
+        .blur{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(80px);
+            opacity:0.18;
+        }
+
+        .blur1{
+            width:300px;
+            height:300px;
+            background:#ffffff;
+            top:-100px;
+            left:-100px;
+        }
+
+        .blur2{
+            width:250px;
+            height:250px;
+            background:#ffffff;
+            bottom:-100px;
+            right:-100px;
+        }
+
+        .blur3{
+            width:140px;
+            height:140px;
+            background:#ffffff;
+            top:140px;
+            right:180px;
+        }
+
+        /* LOGIN CARD */
+
+        .login-container{
+
+            width:100%;
+            max-width:460px;
+
+            padding:45px 35px;
+
+            border-radius:30px;
+
+            background:rgba(20,20,40,0.28);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.12);
+
+            box-shadow:
+            0 20px 40px rgba(0,0,0,0.30);
+
+            position:relative;
+            z-index:10;
+
+            animation:showCard 0.6s ease;
+        }
+
+        @keyframes showCard{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        /* TOP ICON */
+
+        .top-icon{
+
+            width:100px;
+            height:100px;
+
+            margin:0 auto 25px;
+
+            border-radius:50%;
+
+            background:rgba(255,255,255,0.08);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            border:1px solid rgba(255,255,255,0.15);
+        }
+
+        .top-icon i{
+            color:white;
+            font-size:42px;
+        }
+
+        /* TITLE */
+
+        h2{
+            text-align:center;
+            color:white;
+            font-size:42px;
+            font-weight:800;
+            margin-bottom:10px;
+        }
+
+        .line{
+
+            width:120px;
+            height:4px;
+
+            background:white;
+
+            margin:15px auto;
+
+            border-radius:30px;
+
+            position:relative;
+        }
+
+        .line::after{
+
+            content:"";
+
+            width:12px;
+            height:12px;
+
+            background:white;
+
+            border-radius:50%;
+
+            position:absolute;
+
+            top:50%;
+            left:50%;
+
+            transform:translate(-50%,-50%);
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#e7e7e7;
+
+            font-size:14px;
+
+            line-height:1.7;
+
+            margin-bottom:28px;
+        }
+
+        /* BACK BUTTON */
+
+        .back-home{
+            text-align:center;
+            margin-bottom:28px;
+        }
+
+        .back-home a{
+
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:12px 22px;
+
+            border-radius:14px;
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            font-size:14px;
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .back-home a:hover{
+
+            background:white;
+            color:#5f27cd;
+
+            transform:translateY(-2px);
+        }
+
+        /* ERROR */
+
+        .error{
+
+            background:rgba(255,0,0,0.15);
+
+            color:white;
+
+            padding:14px;
+
+            border-radius:14px;
+
+            text-align:center;
+
+            margin-bottom:18px;
+
+            font-size:14px;
+
+            border:1px solid rgba(255,255,255,0.12);
+        }
+
+        /* FORM */
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        label{
+
+            display:block;
+
+            margin-bottom:10px;
+
+            color:white;
+
+            font-size:14px;
+
+            font-weight:600;
+        }
+
+        .input-box{
+
+            display:flex;
+            align-items:center;
+
+            background:rgba(255,255,255,0.08);
+
+            border:1px solid rgba(255,255,255,0.10);
+
+            border-radius:18px;
+
+            overflow:hidden;
+
+            transition:0.3s;
+        }
+
+        .input-box:focus-within{
+
+            border-color:#ffffff;
+
+            box-shadow:0 0 0 4px rgba(255,255,255,0.08);
+        }
+
+        .input-box i{
+
+            width:60px;
+
+            text-align:center;
+
+            color:#ffffff;
+
+            font-size:18px;
+        }
+
+        .input-box input{
+
+            flex:1;
+
+            border:none;
+            outline:none;
+
+            background:transparent;
+
+            padding:18px 18px 18px 0;
+
+            color:white;
+
+            font-size:15px;
+
+            font-family:'Poppins',sans-serif;
+        }
+
+        .input-box input::placeholder{
+            color:#d9d9d9;
+        }
+
+        /* BUTTON */
+
+        .login-btn{
+
+            width:100%;
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:18px;
+
+            background:white;
+
+            color:#5f27cd;
+
+            font-size:17px;
+
+            font-weight:700;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            margin-top:10px;
+        }
+
+        .login-btn:hover{
+
+            transform:translateY(-2px);
+
+            background:#f3f3f3;
+        }
+
+        .login-btn i{
+            margin-right:10px;
+        }
+
+        /* FOOTER */
+
+        .footer-text{
+
+            text-align:center;
+
+            margin-top:22px;
+
+            color:#dddddd;
+
+            font-size:13px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width:600px){
+
+            body{
+                padding:15px;
+            }
+
+            .login-container{
+
+    width:100%;
+    max-width:100%;
+
+    padding:30px 20px;
+
+    border-radius:24px;
+}
+
+            .top-icon{
+
+                width:85px;
+                height:85px;
+            }
+
+            .top-icon i{
+                font-size:35px;
+            }
+
+            h2{
+
+                font-size:32px;
+            }
+
+            .subtitle{
+
+                font-size:13px;
+            }
+
+            .input-box input{
+
+                padding:16px 16px 16px 0;
+
+                font-size:14px;
+            }
+
+            .login-btn{
+
+                padding:16px;
+
+                font-size:15px;
+            }
+
+            .back-home a{
+
+                width:100%;
+
+                justify-content:center;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND BLUR -->
+
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+    <div class="blur blur3"></div>
+
+    <!-- LOGIN CARD -->
+
+    <div class="login-container">
+
+        <!-- ICON -->
+
+        <div class="top-icon">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+
+        <!-- TITLE -->
+
+        <h2>Teacher Login</h2>
+
+        <div class="line"></div>
+
+        <p class="subtitle">
+            Welcome back! Login to continue to your teacher dashboard.
+        </p>
+
+        <!-- BACK BUTTON -->
+
+        <div class="back-home">
+
+            <a href="{% url 'home' %}">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back To Home
+
+            </a>
+
+        </div>
+
+        <!-- ERROR -->
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter Email Address"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter Password"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login Now
+
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <p class="footer-text">
+            Secure access for teachers only.
+        </p>
+
+    </div>
+
+</body>
+</html>

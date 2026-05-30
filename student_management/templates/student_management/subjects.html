@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Subjects Overview</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.page-title{
+    text-align:center;
+    color:#6d28d9;
+    margin-bottom:25px;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.section h3{
+    margin-top:0;
+    color:#374151;
+}
+
+.subject-list{
+    list-style:none;
+    padding:0;
+}
+
+.subject-list li{
+    padding:12px;
+    margin-bottom:10px;
+    background:#f8fafc;
+    border-radius:8px;
+    border-left:5px solid #6d28d9;
+}
+
+.empty{
+    color:#64748b;
+    font-style:italic;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+    .section{
+        padding:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<h2 class="page-title">
+    📚 Subjects Overview
+</h2>
+
+<div class="section">
+
+    <h3>🏫 Primary</h3>
+
+    <ul class="subject-list">
+
+    {% for subject, classes in primary_subjects.items %}
+
+        <li>
+            <strong>{{ subject }}</strong>
+            <br>
+            Classes: {{ classes|join:", " }}
+        </li>
+
+    {% empty %}
+
+        <li class="empty">
+            No subjects available
+        </li>
+
+    {% endfor %}
+
+    </ul>
+
+</div>
+
+<div class="section">
+
+    <h3>🎓 Junior Secondary (JSS)</h3>
+
+    <ul class="subject-list">
+
+    {% for subject, classes in jss_subjects.items %}
+
+        <li>
+            <strong>{{ subject }}</strong>
+            <br>
+            Classes: {{ classes|join:", " }}
+        </li>
+
+    {% empty %}
+
+        <li class="empty">
+            No subjects available
+        </li>
+
+    {% endfor %}
+
+    </ul>
+
+</div>
+
+<div class="section">
+
+    <h3>🎯 Senior Secondary (SS)</h3>
+
+    <ul class="subject-list">
+
+    {% for subject, classes in ss_subjects.items %}
+
+        <li>
+            <strong>{{ subject }}</strong>
+            <br>
+            Classes: {{ classes|join:", " }}
+        </li>
+
+    {% empty %}
+
+        <li class="empty">
+            No subjects available
+        </li>
+
+    {% endfor %}
+
+    </ul>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

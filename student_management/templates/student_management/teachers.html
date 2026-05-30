@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Teachers</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#6d28d9;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d28d9;
+    color:white;
+    padding:12px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
+.action-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.edit-btn{
+    background:#16a34a;
+    color:white;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.edit-btn:hover{
+    background:#15803d;
+}
+
+.delete-btn{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+    h2{
+        text-align:center;
+        font-size:24px;
+    }
+
+    .back-btn{
+        display:block;
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="{% url 'school_dashboard' %}" class="back-btn">
+    ⬅ Back To Dashboard
+</a>
+
+<div class="card">
+
+    <h2>👨‍🏫 Manage Teachers</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for t in teachers %}
+
+            <tr>
+
+                <td>{{ t.name }}</td>
+
+                <td>{{ t.email }}</td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <a
+                        href="{% url 'edit_teacher' t.id %}"
+                        class="edit-btn"
+                        >
+                            ✏️ Edit
+                        </a>
+
+                        <form
+                        action="{% url 'delete_teacher' t.id %}"
+                        method="POST"
+                        style="display:inline;"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                            type="submit"
+                            class="delete-btn"
+                            onclick="return confirm('Delete this teacher?')"
+                            >
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No teachers found
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

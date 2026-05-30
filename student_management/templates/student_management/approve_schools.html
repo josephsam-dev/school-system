@@ -1,23 +1,186 @@
-<h2>Pending School Approvals</h2>
+<!DOCTYPE html>
+<html>
+<head>
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Action</th>
-    </tr>
+    <title>Pending School Approvals</title>
 
-    {% for school in schools %}
-    <tr>
-        <td>{{ school.name }}</td>
-        <td>{{ school.email }}</td>
-        <td>
-            <a href="/approve-school/{{ school.id }}/">✅ Approve</a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="3">No pending schools</td>
-    </tr>
-    {% endfor %}
-</table>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            padding:30px;
+            margin:0;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        h2{
+            color:#6d28d9;
+            margin-bottom:15px;
+        }
+
+        .count{
+            font-weight:bold;
+            color:#6d28d9;
+            margin-bottom:20px;
+        }
+
+        .table-container{
+            overflow-x:auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 3px 10px rgba(0,0,0,.1);
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th,
+        td{
+            padding:15px;
+            text-align:left;
+        }
+
+        th{
+            background:#6d28d9;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f9fafb;
+        }
+
+        .approve-btn{
+            background:#16a34a;
+            color:white;
+            padding:8px 14px;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .approve-btn:hover{
+            background:#15803d;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            padding:10px 15px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .back-btn:hover{
+            background:#1d4ed8;
+        }
+
+        @media(max-width:768px){
+
+            body{
+                padding:15px;
+            }
+
+            h2{
+                text-align:center;
+                font-size:24px;
+            }
+
+            table{
+                min-width:600px;
+            }
+
+            .back-btn{
+                display:block;
+                text-align:center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a
+    href="{% url 'super_admin_dashboard' %}"
+    class="back-btn"
+    >
+        ⬅ Back To Dashboard
+    </a>
+
+    <h2>Pending School Approvals</h2>
+
+    <p class="count">
+        Total Pending Schools:
+        {{ schools|length }}
+    </p>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>School Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+
+            {% for school in schools %}
+
+            <tr>
+
+                <td>{{ school.name }}</td>
+
+                <td>{{ school.email }}</td>
+
+                <td>
+
+                    <a
+                    href="/approve-school/{{ school.id }}/"
+                    class="approve-btn"
+                    >
+
+                    ✅ Approve
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No pending schools
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

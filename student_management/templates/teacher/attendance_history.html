@@ -1,40 +1,294 @@
-<h2>Attendance History</h2>
-<p>View and filter student attendance records</p>
+<!DOCTYPE html>
 
-<h3>Filter Attendance Records</h3>
+<html>
+<head>
 
-<form method="GET">
-    <select name="class">
-        <option value="">Select Class</option>
-        {% for c in classes %}
-            <option value="{{ c.id }}">{{ c.name }}</option>
-        {% endfor %}
-    </select>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <input type="date" name="date">
-    <button type="submit">Apply Filter</button>
-</form>
+<title>Attendance History</title>
 
-<h3>Attendance Records</h3>
+<style>
 
-{% if attendance %}
-<table border="1">
-    <tr>
-        <th>Student Name</th>
-        <th>Class</th>
-        <th>Date</th>
-        <th>Status</th>
-    </tr>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
 
-    {% for a in attendance %}
-    <tr>
-        <td>{{ a.student.name }}</td>
-        <td>{{ a.student.student_class|default:"NO CLASS" }}</td>
-        <td>{{ a.date }}</td>
-        <td>{{ a.status }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% else %}
-<p>No attendance records found.</p>
-{% endif %}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+h2{
+    color:#6d28d9;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.filter-form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+select,
+input[type="date"]{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    min-width:180px;
+}
+
+.filter-btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.filter-btn:hover{
+    background:#15803d;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d28d9;
+    color:white;
+    padding:12px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.present{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.absent{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.late{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#64748b;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .filter-form{
+        flex-direction:column;
+    }
+
+    select,
+    input[type="date"],
+    .filter-btn{
+        width:100%;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+    h2{
+        text-align:center;
+    }
+
+    .subtitle{
+        text-align:center;
+    }
+
+    .back-btn{
+        display:block;
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="{% url 'school_dashboard' %}" class="back-btn">
+    ⬅ Back To Dashboard
+</a>
+
+<div class="card">
+
+    <h2>📅 Attendance History</h2>
+
+    <p class="subtitle">
+        View and filter student attendance records
+    </p>
+
+    <form method="GET" class="filter-form">
+
+        <select name="class">
+
+            <option value="">
+                Select Class
+            </option>
+
+            {% for c in classes %}
+                <option value="{{ c.id }}">
+                    {{ c.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <input type="date" name="date">
+
+        <button type="submit" class="filter-btn">
+            Apply Filter
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h3>Attendance Records</h3>
+
+    {% if attendance %}
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for a in attendance %}
+
+            <tr>
+
+                <td>{{ a.student.name }}</td>
+
+                <td>
+                    {{ a.student.student_class|default:"NO CLASS" }}
+                </td>
+
+                <td>{{ a.date }}</td>
+
+                <td>
+
+                    {% if a.status == "Present" %}
+                        <span class="status present">
+                            ✔ Present
+                        </span>
+
+                    {% elif a.status == "Late" %}
+                        <span class="status late">
+                            ⏰ Late
+                        </span>
+
+                    {% else %}
+                        <span class="status absent">
+                            ❌ Absent
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        No attendance records found.
+    </div>
+
+    {% endif %}
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

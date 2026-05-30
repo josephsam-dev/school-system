@@ -1,7 +1,134 @@
-<h2>Upload Students</h2>
+<!DOCTYPE html>
 
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    <input type="file" name="file" required>
-    <button type="submit">Upload</button>
-</form>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload Students</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#6d28d9;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+}
+
+.file-input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:20px;
+    box-sizing:border-box;
+}
+
+.upload-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#16a34a;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.upload-btn:hover{
+    background:#15803d;
+}
+
+.note{
+    background:#f8fafc;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+    color:#475569;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .back-btn{
+        display:block;
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="{% url 'school_dashboard' %}" class="back-btn">
+    ⬅ Back To Dashboard
+</a>
+
+<div class="card">
+
+    <h2>📤 Upload Students</h2>
+
+    <div class="note">
+        Upload an Excel file containing student records.
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input
+        type="file"
+        name="file"
+        class="file-input"
+        accept=".xlsx,.xls
+```

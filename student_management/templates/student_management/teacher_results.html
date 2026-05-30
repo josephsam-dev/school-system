@@ -1,33 +1,198 @@
-<h2>My Class Results</h2>
+<!DOCTYPE html>
 
-<table border="1" cellpadding="10">
+<html>
+<head>
 
-    <!-- ✅ TABLE HEADER (NO LOOP HERE) -->
-    <tr>
-        <th>Student</th>
-        <th>Subject</th>
-        <th>CA</th>
-        <th>Exam</th>
-        <th>Total</th>
-        <th>Term</th>
-        <th>Session</th>
-        <th>Action</th>
-    </tr>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ✅ LOOP ONLY FOR DATA -->
-    {% for result in results %}
-    <tr>
-        <td>{{ result.student.name }}</td>
-        <td>{{ result.subject.name }}</td>
-        <td>{{ result.ca_score }}</td>
-        <td>{{ result.exam_score }}</td>
-        <td>{{ result.total_score }}</td>
-        <td>{{ result.term }}</td>
-        <td>{{ result.session }}</td>
-        <td>
-            <a href="/edit-result/{{ result.id }}/">Edit</a>
-        </td>
-    </tr>
-    {% endfor %}
+<title>My Class Results</title>
 
-</table>
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#6d28d9;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#6d28d9;
+    color:white;
+    padding:12px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
+.edit-btn{
+    background:#16a34a;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.edit-btn:hover{
+    background:#15803d;
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    table{
+        min-width:900px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    h2{
+        font-size:24px;
+        text-align:center;
+    }
+
+    .back-btn{
+        display:block;
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<a href="{% url 'teacher_dashboard' %}" class="back-btn">
+    ⬅ Back To Dashboard
+</a>
+
+<div class="card">
+
+    <h2>📊 My Class Results</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>CA</th>
+                <th>Exam</th>
+                <th>Total</th>
+                <th>Term</th>
+                <th>Session</th>
+                <th>Action</th>
+            </tr>
+
+            {% for result in results %}
+
+            <tr>
+
+                <td>{{ result.student.name }}</td>
+
+                <td>{{ result.subject.name }}</td>
+
+                <td>{{ result.ca_score }}</td>
+
+                <td>{{ result.exam_score }}</td>
+
+                <td>{{ result.total_score }}</td>
+
+                <td>{{ result.term }}</td>
+
+                <td>{{ result.session }}</td>
+
+                <td>
+
+                    <a
+                    href="/edit-result/{{ result.id }}/"
+                    class="edit-btn"
+                    >
+                        Edit
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="8">
+                    No results found
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

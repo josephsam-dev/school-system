@@ -1,19 +1,26 @@
 {% load static %}
+
 <!DOCTYPE html>
+
 <html>
 <head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Student Result</title>
 
 <style>
+
 body{
-    font-family: 'Segoe UI', sans-serif;
+    font-family:'Segoe UI',sans-serif;
     background:#f1f5f9;
-    padding:30px;
+    padding:20px;
+    margin:0;
 }
 
-/* CARD */
 .container{
-    max-width:900px;
+    max-width:1000px;
     margin:auto;
     background:white;
     padding:30px;
@@ -21,36 +28,49 @@ body{
     box-shadow:0 10px 25px rgba(0,0,0,0.1);
 }
 
-/* HEADER */
 .header{
     text-align:center;
-    margin-bottom:20px;
+    margin-bottom:25px;
 }
 
 .header h2{
-    color:#4f46e5;
+    color:#6d28d9;
+    margin-bottom:5px;
 }
 
-/* INFO */
+.header p{
+    color:#64748b;
+}
+
 .info{
     display:flex;
     justify-content:space-between;
+    gap:20px;
     margin-bottom:20px;
-    font-size:14px;
+    flex-wrap:wrap;
 }
 
-/* BUTTONS */
+.info-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:8px;
+    flex:1;
+    min-width:250px;
+}
+
 .actions{
-    margin:15px 0;
+    margin:20px 0;
 }
 
 .btn{
+    display:inline-block;
     padding:10px 15px;
     border-radius:6px;
     text-decoration:none;
     color:white;
     font-size:14px;
     margin-right:10px;
+    margin-bottom:10px;
 }
 
 .btn-download{
@@ -61,7 +81,10 @@ body{
     background:#16a34a;
 }
 
-/* TABLE */
+.table-container{
+    overflow-x:auto;
+}
+
 table{
     width:100%;
     border-collapse:collapse;
@@ -69,31 +92,67 @@ table{
 }
 
 th{
-    background:#4f46e5;
+    background:#6d28d9;
     color:white;
-    padding:10px;
+    padding:12px;
 }
 
 td{
-    padding:10px;
+    padding:12px;
     border-bottom:1px solid #e5e7eb;
     text-align:center;
 }
 
-/* SUMMARY */
+tr:nth-child(even){
+    background:#f9fafb;
+}
+
 .summary{
     margin-top:20px;
+    padding:15px;
+    background:#f8fafc;
+    border-radius:8px;
     font-weight:bold;
 }
 
-/* COMMENTS */
 .comments{
     margin-top:25px;
 }
 
-.comments h4{
-    margin-bottom:5px;
+.comment-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:15px;
 }
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    .header h2{
+        font-size:24px;
+    }
+
+    table{
+        min-width:600px;
+    }
+
+    .btn{
+        display:block;
+        width:100%;
+        text-align:center;
+        margin-right:0;
+    }
+
+}
+
 </style>
 
 </head>
@@ -102,37 +161,43 @@ td{
 
 <div class="container">
 
-    <!-- HEADER -->
-    <div class="header">
-        <h2>{{ school.name }}</h2>
-        <p>Student Result Sheet</p>
+```
+<div class="header">
+    <h2>{{ school.name }}</h2>
+    <p>Student Result Sheet</p>
+</div>
+
+<div class="info">
+
+    <div class="info-box">
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Admission No:</strong> {{ student.admission_number }}</p>
     </div>
 
-    <!-- STUDENT INFO -->
-    <div class="info">
-        <div>
-            <p><strong>Name:</strong> {{ student.name }}</p>
-            <p><strong>Admission No:</strong> {{ student.admission_number }}</p>
-        </div>
-
-        <div>
-            <p><strong>Class:</strong> {{ class_name }}</p>
-        </div>
+    <div class="info-box">
+        <p><strong>Class:</strong> {{ class_name }}</p>
     </div>
 
-    <!-- ACTION BUTTONS -->
-    <div class="actions">
-        <a href="{% url 'download_result' student.id %}" class="btn btn-download">
-            📄 Download PDF
-        </a>
+</div>
 
-        <a href="{% url 'add_comment' student.id %}" class="btn btn-comment">
-            ✏️ Add Comment
-        </a>
-    </div>
+<div class="actions">
 
-    <!-- TABLE -->
+    <a href="{% url 'download_result' student.admission_number %}"
+       class="btn btn-download">
+       📄 Download PDF
+    </a>
+
+    <a href="{% url 'add_comment' student.id %}"
+       class="btn btn-comment">
+       ✏️ Add Comment
+    </a>
+
+</div>
+
+<div class="table-container">
+
     <table>
+
         <tr>
             <th>Subject</th>
             <th>CA</th>
@@ -150,22 +215,39 @@ td{
             <td>{{ result.grade }}</td>
         </tr>
         {% endfor %}
+
     </table>
 
-    <!-- SUMMARY -->
-    <div class="summary">
-        <p>Total Score: {{ total_score }}</p>
-        <p>Average Score: {{ average_score }}</p>
-    </div>
+</div>
 
-    <!-- COMMENTS -->
-    <div class="comments">
+<div class="summary">
+
+    <p>Total Score: {{ total_score }}</p>
+
+    <p>Average Score: {{ average_score }}</p>
+
+</div>
+
+<div class="comments">
+
+    <div class="comment-box">
+
         <h4>Teacher Comment</h4>
+
         <p>{{ teacher_comment|default:"No comment yet" }}</p>
 
-        <h4>Principal Comment</h4>
-        <p>{{ principal_comment|default:"No comment yet" }}</p>
     </div>
+
+    <div class="comment-box">
+
+        <h4>Principal Comment</h4>
+
+        <p>{{ principal_comment|default:"No comment yet" }}</p>
+
+    </div>
+
+</div>
+```
 
 </div>
 

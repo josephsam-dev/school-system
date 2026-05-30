@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Subject</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f7fb;
+        }
+
+        .container{
+            width:420px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .btn-primary{
+            background:#6366f1;
+            color:white;
+        }
+
+        .btn-primary:hover{
+            background:#4f46e5;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:10px;
+        }
+
+        .success{
+            color:green;
+            margin-bottom:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📘 Add Subject</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- LEVEL -->
+        <label>Select Level</label>
+        <select name="level" required onchange="toggleDepartment(this.value)">
+            <option value="">-- Select Level --</option>
+            <option value="PRIMARY">Primary</option>
+            <option value="JUNIOR">Junior Secondary</option>
+            <option value="SENIOR">Senior Secondary</option>
+        </select>
+
+        <!-- DEPARTMENT -->
+        <div id="dept-box" style="display:none;">
+            <label>Department</label>
+
+            <select name="department">
+                <option value="">-- Select Department --</option>
+                <option value="Science">Science</option>
+                <option value="Art">Art</option>
+                <option value="Commercial">Commercial</option>
+                <option value="GENERAL">General (English, Maths)</option>
+            </select>
+        </div>
+
+        <!-- SUBJECT -->
+        <div id="subject-box" style="display:none;">
+
+            <label>Select Subject</label>
+
+            <select name="subject_name">
+
+                <option value="">-- Select Subject --</option>
+
+                <option value="English">English</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="Government">Government</option>
+                <option value="Economics">Economics</option>
+
+            </select>
+
+            <label>Or Add Custom Subject</label>
+
+            <input type="text"
+                   name="custom_subject"
+                   placeholder="e.g. Robotics">
+
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Add Subject
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+function toggleDepartment(level){
+
+    let deptBox = document.getElementById("dept-box");
+    let subjectBox = document.getElementById("subject-box");
+
+    if(level === "SENIOR"){
+
+        deptBox.style.display = "block";
+        subjectBox.style.display = "block";
+
+    }else{
+
+        deptBox.style.display = "none";
+        subjectBox.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
