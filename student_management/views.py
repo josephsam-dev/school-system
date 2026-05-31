@@ -2285,6 +2285,12 @@ from django.core.files.base import ContentFile
 import base64
 
 
+from django.core.files.base import ContentFile
+from django.shortcuts import redirect
+from django.contrib import messages
+from django.utils import timezone
+import base64
+
 def teacher_clock_in(request):
 
     if request.method == "POST":
@@ -2293,7 +2299,7 @@ def teacher_clock_in(request):
             id=request.session["teacher_id"]
         )
 
-        # ✅ CHECK IF ATTENDANCE ALREADY DONE
+        # Check if already clocked in today
         today = timezone.now().date()
 
         already_done = TeacherAttendance.objects.filter(
@@ -2302,28 +2308,54 @@ def teacher_clock_in(request):
         ).exists()
 
         if already_done:
-
-            return redirect(
-                "teacher_dashboard"
+            messages.info(
+                request,
+                "You have already clocked in today."
             )
+            return redirect("teacher_dashboard")
 
-        selfie = request.POST.get(
-            "selfie"
-        )
+        selfie = request.POST.get("selfie")
 
         image = None
 
-        if selfie:
+        # Process selfie only if a valid image exists
+        if selfie and ";base64," in selfie:
 
-            format, imgstr = selfie.split(
-                ";base64,"
+            try:
+
+                format, imgstr = selfie.split(
+                    ";base64,"
+                )
+
+                ext = format.split("/")[-1]
+
+                image = ContentFile(
+                    base64.b64decode(imgstr),
+                    name=f"teacher_{teacher.id}_{today}.{ext}"
+                )
+
+            except Exception as e:
+
+                print("SELFIE ERROR:", e)
+
+                messages.error(
+                    request,
+                    "Invalid selfie image."
+                )
+
+                return redirect(
+                    "teacher_dashboard"
+                )
+
+        else:
+
+            messages.error(
+                request,
+                "Please capture a selfie before clocking in."
             )
 
-            ext = format.split("/")[-1]
-
-            image = ContentFile(
-                base64.b64decode(imgstr),
-                name=f"teacher_{teacher.id}.{ext}"
+            return redirect(
+                "teacher_dashboard"
             )
 
         TeacherAttendance.objects.create(
@@ -2338,6 +2370,11 @@ def teacher_clock_in(request):
 
             status="Present"
 
+        )
+
+        messages.success(
+            request,
+            "Attendance recorded successfully."
         )
 
         return redirect(
